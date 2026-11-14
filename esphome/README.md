@@ -23,7 +23,7 @@ Everything else keeps working as on any Bluetooth proxy: BTHome sensors, Xiaomi 
 
 ## Hardware
 
-- **Seeed XIAO ESP32-C3** is the tested board. Other ESP32-C3 or ESP32-S3 boards should work with a different `board:` in the node, but are untested.
+- **Seeed XIAO ESP32-C3** is the tested board. A user reports the **Seeed XIAO ESP32-S3** working too ([#1](https://github.com/Saturn33/ha-philips-ble/issues/1)); its `board:` is `seeed_xiao_esp32s3`. Other ESP32-C3 or ESP32-S3 boards should work with a different `board:` in the node, but are untested.
 - **Connect the U.FL antenna before powering the board.** The XIAO ESP32-C3 has no antenna on the board: without the external one there is no Wi-Fi and no Bluetooth.
 - Any 5 V USB power supply. Place the board within a few metres of the lights it should reach; a second board elsewhere in the home improves coverage (the integration uses whichever board hears each light best).
 

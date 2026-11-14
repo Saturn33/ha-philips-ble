@@ -19,7 +19,7 @@ What it cannot do, because the lights cannot tell: the light never reports its s
 ## What you need
 
 - **Home Assistant 2026.10.0** or later, with the **ESPHome** integration (it comes with Home Assistant).
-- **An ESP32-C3 board** within a few metres of your lights. The tested one is the **Seeed XIAO ESP32-C3**, which needs its external antenna (included) connected. Other ESP32-C3 or ESP32-S3 boards should work but are untested. One board per part of your home; two or more give better coverage.
+- **An ESP32-C3 or ESP32-S3 board** within a few metres of your lights. The tested one is the **Seeed XIAO ESP32-C3**, which needs its external antenna (included) connected. A user reports the **Seeed XIAO ESP32-S3** working too ([#1](https://github.com/Saturn33/ha-philips-ble/issues/1)). Other ESP32-C3 or ESP32-S3 boards should work but are untested. One board per part of your home; two or more give better coverage.
 - A USB-C data cable (not a charge-only one) and a computer with Chrome or Edge for the first flash, then any 5 V USB power supply for the board.
 - Your lights' remotes.
 
@@ -96,7 +96,12 @@ For a phone, a **mini** card fits; use Home Assistant's **Screen** visibility co
 
 ## Does it work with my lights?
 
-The integration ships one profile, **Philips Valen**. Other lights that came with a similar Bluetooth remote (no app, no hub, a remote with scene buttons) may use the same protocol. To try:
+The integration ships one profile, **Philips Valen**. Lights known to work with it:
+
+- Philips Valen CL650 AIO R (the lights it was developed on);
+- Philips Valen 16 W, 2000 lm, 12NC 929004740001 (reported by a user, [#1](https://github.com/Saturn33/ha-philips-ble/issues/1)).
+
+Other lights that came with a similar Bluetooth remote (no app, no hub, a remote with scene buttons) may use the same protocol. To try:
 
 - **It works** when, while adding the light, the light blinks on pairing and the test passes. Bind the remote in the wizard and press its buttons: they show as events on the remote's device.
 - **Partly works** (pairing works, some commands do nothing, scenes differ): the light needs its own profile.
