@@ -16,12 +16,16 @@ on:
 jobs:
   compile:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        esphome: ["2026.10.0", "2026.12.3"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install esphome==2026.10.0
+      - run: pip install esphome==${{ matrix.esphome }}
       # Builds the example node from this checkout, with placeholder secrets. Never uploaded.
       - run: cp .github/esphome/secrets.yaml esphome/secrets.yaml
       - run: esphome compile esphome/local-node.yaml

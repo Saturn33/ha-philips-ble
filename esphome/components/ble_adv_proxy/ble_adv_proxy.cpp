@@ -144,11 +144,15 @@ static bool has_mesh_message(const uint8_t *data, size_t len) {
 }
 
 std::string get_str_mac(const uint8_t *mac) {
-  return str_snprintf("%02X:%02X:%02X:%02X:%02X:%02X", 17, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+  char buffer[MAC_ADDRESS_PRETTY_BUFFER_SIZE];
+  format_mac_addr_upper(mac, buffer);
+  return buffer;
 }
 
 void BleAdvProxy::on_raw_recv(const BleAdvParam &param, const std::string &str_mac) {
-  std::string raw = esphome::format_hex(param.buf_, param.len_);
+  char raw_hex[MAX_PACKET_LEN * 2 + 1];
+  format_hex_to(raw_hex, param.buf_, param.len_);
+  std::string raw = raw_hex;
   ESP_LOGD(TAG, "[%s] recv raw - %s", str_mac.c_str(), raw.c_str());
   if (!this->is_connected() || !this->setup_done_) {
     ESP_LOGD(TAG, "Connection to HA not ready, received adv ignored.");

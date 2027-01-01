@@ -14,7 +14,9 @@ that the patch used to force on. The raw API actions and receive event format
 are unchanged. The proxy forwards only adverts that carry a Bluetooth mesh
 message (AD type 0x2A). Upstream forwards every advert it hears, which puts
 every nearby phone and watch into Home Assistant's event log.
-The local component targets ESPHome 2026.4.5.
+The local component needs ESPHome 2026.4.5 or later. It formats MAC addresses and
+adverts with the stack-buffer helpers from `helpers.h`: ESPHome 2026.11.0 stopped
+exporting the `std::string` ones there.
 
 Scan pause (this repository): optional `pause_scan_on_send`. On an
 ESP32-C3 a continuous scan (window = interval) leaves too little radio time for

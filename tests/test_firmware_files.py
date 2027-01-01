@@ -156,3 +156,12 @@ def test_readme_does_not_require_allowing_actions():
     readme = (ESPHOME / "README.md").read_text(encoding="utf-8")
     assert "enable **Allow the device to perform Home Assistant actions**" not in readme
     assert "is not needed" in readme
+
+
+def test_component_avoids_helpers_esphome_moved():
+    """ESPHome 2026.11.0 stopped exporting alloc_helpers.h through helpers.h (issue #2)."""
+    component = ROOT / "esphome" / "components" / "ble_adv_proxy"
+    for path in (*component.glob("*.cpp"), *component.glob("*.h")):
+        source = path.read_text(encoding="utf-8")
+        for helper in ("str_snprintf(", "str_sprintf(", "format_hex(", "format_hex_pretty("):
+            assert helper not in source, f"{path.name}: {helper}"
